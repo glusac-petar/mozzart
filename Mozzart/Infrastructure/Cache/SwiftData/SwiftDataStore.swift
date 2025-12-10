@@ -9,7 +9,11 @@ import Foundation
 import SwiftData
 
 final class SwiftDataStore {
-    private static let persistentModels: [any PersistentModel.Type] = []
+    private static let persistentModels: [any PersistentModel.Type] = [
+        ManagedSport.self,
+        ManagedCompetition.self,
+        ManagedMatch.self
+    ]
     
     private let container: ModelContainer
     let context: ModelContext
