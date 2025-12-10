@@ -36,7 +36,7 @@ extension DefaultSportsRepository: SportsRepository {
     private func fetchRemoteSports(_  continuation: AsyncStream<SportsResult>.Continuation) {
         Task {
             do {
-                let sports = try await remote.fetchSports()
+                let sports = try await remote.fetch()
                 let result = SportsResult(source: .remote, sports: sports)
                 continuation.yield(result)
                 await cache(sports)

@@ -36,7 +36,7 @@ extension DefaultMatchesRepository: MatchesRepository {
     private func fetchRemoteMatches(_  continuation: AsyncStream<MatchesResult>.Continuation) {
         Task {
             do {
-                let matches = try await remote.fetchMatches()
+                let matches = try await remote.fetch()
                 let result = MatchesResult(source: .remote, matches: matches)
                 continuation.yield(result)
                 await cache(matches)

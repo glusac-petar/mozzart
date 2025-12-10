@@ -8,25 +8,13 @@
 import Foundation
 
 protocol SportsRemoteDataSourcing {
-    func fetchSports() async throws -> [Sport]
+    func fetch() async throws -> [Sport]
 }
 
-final class SportsRemoteDataSource {
-    private let executor: HTTPExecuting
-    private let baseURL: URL
-    
-    init(
-        executor: HTTPExecuting,
-        baseURL: URL
-    ) {
-        self.executor = executor
-        self.baseURL = baseURL
-    }
-}
+typealias SportsRemoteDataSource = RemoteDataSource<[Sport]>
 
 extension SportsRemoteDataSource: SportsRemoteDataSourcing {
-    func fetchSports() async throws -> [Sport] {
-        let (data, response) = try await executor.get(from: Endpoint.sports.url(baseURL: baseURL))
-        return try SportsMapper.map(data, from: response)
+    convenience init(url: URL, executor: HTTPExecutor) {
+        self.init(url: url, executor: executor, mapper: SportsMapper.map)
     }
 }

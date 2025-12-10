@@ -36,7 +36,7 @@ extension DefaultCompetitionsRepository: CompetitionsRepository {
     private func fetchRemoteCompetitions(_  continuation: AsyncStream<CompetitionsResult>.Continuation) {
         Task {
             do {
-                let competitions = try await remote.fetchCompetitions()
+                let competitions = try await remote.fetch()
                 let result = CompetitionsResult(source: .remote, competitions: competitions)
                 continuation.yield(result)
                 await cache(competitions)
