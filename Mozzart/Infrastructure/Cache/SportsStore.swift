@@ -7,6 +7,12 @@
 
 import Foundation
 
+struct LocalSport {
+    let id: Int
+    let name: String
+    let image: URL
+}
+
 protocol SportsStore {
     func insert(_ sports: [LocalSport]) async throws
     func fetch() throws -> [LocalSport]
