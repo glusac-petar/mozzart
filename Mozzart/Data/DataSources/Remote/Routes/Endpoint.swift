@@ -15,11 +15,11 @@ enum Endpoint {
     func url(baseURL: URL) -> URL {
         switch self {
         case .sports:
-            return baseURL.appendingPathComponent("/sports")
+            baseURL.appendingPathComponent("/sports")
         case .competitions:
-            return baseURL.appendingPathComponent("/competitions")
+            baseURL.appendingPathComponent("/competitions")
         case .matches:
-            return baseURL.appendingPathComponent("/matches")
+            baseURL.appendingPathComponent("/matches")
         }
     }
 }
