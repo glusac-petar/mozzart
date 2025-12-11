@@ -14,6 +14,9 @@ final class SportsDashboardViewModel: ObservableObject {
     
     let liveMatchesTitle = "LIVE MATCHSE"
     
+    @Published var allSports: [SportViewData]?
+    @Published var selectedSportId: Int?
+    
     init(
         fetchSportsUseCase: FetchSportsUseCaseProtocol,
         fetchCompetitionsUseCase: FetchCompetitionsUseCaseProtocol,
@@ -22,5 +25,27 @@ final class SportsDashboardViewModel: ObservableObject {
         self.fetchSportsUseCase = fetchSportsUseCase
         self.fetchCompetitionsUseCase = fetchCompetitionsUseCase
         self.fetchMatchesUseCase = fetchMatchesUseCase
+    }
+}
+
+extension SportsDashboardViewModel {
+    func fetchSports() async {
+        for await result in fetchSportsUseCase.execute() {
+            switch result.source {
+            case .local:
+                guard let sports = result.sports else {
+                    return
+                }
+                await displaySports(sports)
+            case .remote:
+                await displaySports(result.sports)
+            }
+        }
+    }
+    
+    @MainActor
+    private func displaySports(_ sports: [Sport]?) {
+        allSports = sports?.map(SportViewData.init) ?? []
+        selectedSportId = allSports?.first?.id
     }
 }

@@ -12,4 +12,10 @@ struct SportViewData: Identifiable {
     let name: String
     let imageURL: URL
     var imageData: Data?
+    
+    init(model: Sport) {
+        self.id = model.id
+        self.name = model.name
+        self.imageURL = model.image
+    }
 }

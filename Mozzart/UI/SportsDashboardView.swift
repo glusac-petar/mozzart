@@ -22,12 +22,13 @@ struct SportsDashboardView: View {
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
         .background(Color.primaryBackground)
+        .task { await viewModel.fetchSports() }
     }
     
     private func makeSportsView() -> some View {
         SportsView(
-            sports: .constant(nil),
-            selectedSportId: .constant(nil)
+            sports: $viewModel.allSports,
+            selectedSportId: $viewModel.selectedSportId
         )
         .padding([.top, .leading], 16)
     }
