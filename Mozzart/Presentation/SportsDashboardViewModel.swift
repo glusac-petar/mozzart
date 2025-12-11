@@ -62,7 +62,7 @@ extension SportsDashboardViewModel {
         for await result in fetchCompetitionsUseCase.execute() {
             switch result.source {
             case .local:
-                guard let competitions = result.competitions else {
+                guard let competitions = result.competitions, allCompetitionsGroupedById == nil else {
                     return
                 }
                 group(competitions)
@@ -110,18 +110,13 @@ extension SportsDashboardViewModel {
         for await result in fetchMatchesUseCase.execute() {
             switch result.source {
             case .local:
-                guard let matches = result.matches else {
+                guard let matches = result.matches, allLiveMatchesGroupedBySport == nil else {
                     return
                 }
                 group(matches)
                 await displayMatches()
             case .remote:
-                guard let matches = result.matches else {
-                    allLiveMatches = []
-                    allLiveMatchesGroupedBySport = nil
-                    return
-                }
-                group(matches)
+                group(result.matches ?? [])
                 await displayMatches()
             }
         }
