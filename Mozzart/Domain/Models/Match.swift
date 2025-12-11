@@ -16,6 +16,17 @@ struct Match {
     let scheduledAt: Date
     let status: Status
     
+    var isLive: Bool {
+        liveMatchData != nil
+    }
+    
+    var liveMatchData: Status.LiveMatchData? {
+        guard case let .live(data) = status else {
+            return nil
+        }
+        return data
+    }
+    
     struct Team {
         let name: String
         let image: URL

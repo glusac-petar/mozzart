@@ -23,6 +23,8 @@ struct SportsDashboardView: View {
         .scrollBounceBehavior(.basedOnSize)
         .background(Color.primaryBackground)
         .task { await viewModel.fetchSports() }
+        .task { await viewModel.fetchCompetitions() }
+        .task { await viewModel.fetchMatches() }
     }
     
     private func makeSportsView() -> some View {
@@ -36,7 +38,7 @@ struct SportsDashboardView: View {
     private func makeLiveMatchesView() -> some View {
         LiveMatchesView(
             title: viewModel.liveMatchesTitle,
-            matches: .constant(nil)
+            matches: $viewModel.allLiveMatches
         )
         .padding(.horizontal, 16)
         .padding(.top, 40)

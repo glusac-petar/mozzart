@@ -53,13 +53,6 @@ private extension Match {
             awayScore: liveMatchData?.awayScore
         )
     }
-    
-    private var liveMatchData: Status.LiveMatchData? {
-        guard case let .live(data) = status else {
-            return nil
-        }
-        return data
-    }
 }
 
 private extension LocalMatch {
