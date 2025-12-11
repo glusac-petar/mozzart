@@ -20,14 +20,17 @@ struct LiveMatchesView: View {
         }
     }
     
+    @ViewBuilder
     private func makeLiveMatchesView(using matches: [LiveMatchViewData]) -> some View {
-        VStack(alignment: .leading, spacing: 15) {
-            makeHeaderView()
-            ForEach(matches) { match in
-                makeMatchView(using: match)
+        if !matches.isEmpty {
+            VStack(alignment: .leading, spacing: 15) {
+                makeHeaderView()
+                ForEach(matches) { match in
+                    makeMatchView(using: match)
+                }
             }
+            .frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: .infinity)
     }
     
     private func makeHeaderView() -> some View {
@@ -59,9 +62,9 @@ struct LiveMatchesView: View {
         )
     }
     
-    private func makeMatchStatusView(for league: LiveMatchViewData.League, currentTime: String?) -> some View {
+    private func makeMatchStatusView(for league: LiveMatchViewData.League?, currentTime: String?) -> some View {
         HStack {
-            if let data = league.imageData, let uiImage = UIImage(data: data) {
+            if let data = league?.imageData, let uiImage = UIImage(data: data) {
                 Image(uiImage: uiImage)
                     .resizable()
                     .scaledToFit()
@@ -74,11 +77,11 @@ struct LiveMatchesView: View {
                     .frame(height: 16)
                     .foregroundStyle(Color.secondary)
             }
-            
-            Text(league.name)
-                .foregroundColor(Color.secondary)
-                .font(.caption)
-            
+            if let name = league?.name {
+                Text(name)
+                    .foregroundColor(Color.secondary)
+                    .font(.caption)
+            }
             if let currentTime {
                 HStack {
                     Image(systemName: "play.rectangle")

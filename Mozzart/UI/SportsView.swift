@@ -20,15 +20,18 @@ struct SportsView: View {
         }
     }
     
+    @ViewBuilder
     private func makeSportsView(using sports: [SportViewData]) -> some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 12) {
-                ForEach(sports) { sport in
-                    makeSportView(for: sport, isSelected: sport.id == selectedSportId)
+        if !sports.isEmpty {
+            ScrollView(.horizontal) {
+                HStack(spacing: 12) {
+                    ForEach(sports) { sport in
+                        makeSportView(for: sport, isSelected: sport.id == selectedSportId)
+                    }
                 }
             }
+            .scrollIndicators(.hidden)
         }
-        .scrollIndicators(.hidden)
     }
     
     private func makeSportView(for sport: SportViewData, isSelected: Bool) -> some View {

@@ -9,7 +9,7 @@ import Foundation
 
 struct LiveMatchViewData: Identifiable {
     let id: Int
-    let league: League
+    var league: League?
     var homeTeam: Team
     var awayTeam: Team
     var liveData: LiveMatchData
