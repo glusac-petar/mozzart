@@ -13,16 +13,32 @@ final class SportsDashboardViewModel: ObservableObject {
     private let fetchMatchesUseCase: FetchMatchesUseCaseProtocol
     
     let liveMatchesTitle = "LIVE MATCHSE"
+    let preMatchesTitle = "PREMATCH OFFER"
     
     @Published var allSports: [SportViewData]?
     @Published var selectedSportId: Int? {
-        didSet { setAllLiveMatches() }
+        didSet {
+            setAllLiveMatches()
+            setAllPreMatches()
+        }
     }
     
     @Published var allLiveMatches: [LiveMatchViewData]?
     
+    @Published var allPreMatches: [PreMatchViewData]?
+    @Published var selectedTimePeriod: PreMatchViewData.TimePeriod = .today {
+        didSet { setAllPreMatches() }
+    }
+    
     private var allCompetitionsGroupedById: [Int:Competition]?
     private var allLiveMatchesGroupedBySport: [Int:[Match]]?
+    private var allPreMatchesGroupedBySport: [Int:[Match]]?
+    
+    private lazy var dateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+        return formatter
+    }()
     
     init(
         fetchSportsUseCase: FetchSportsUseCaseProtocol,
@@ -85,6 +101,7 @@ extension SportsDashboardViewModel {
     @MainActor
     private func updateMatches() {
         updateLiveMatches()
+        updatePreMatches()
     }
     
     private func updateLiveMatches() {
@@ -102,6 +119,23 @@ extension SportsDashboardViewModel {
             updatedMatches.append(match)
         }
         allLiveMatches = updatedMatches
+    }
+    
+    private func updatePreMatches() {
+        guard let allCompetitionsGroupedById, let preMatches = allPreMatches else { return }
+        
+        var updatedMatches: [PreMatchViewData] = []
+        for var match in preMatches {
+            guard let competition = allCompetitionsGroupedById[match.competitionId] else {
+                continue
+            }
+            match.league = .init(
+                name: competition.name,
+                imageURL: competition.image
+            )
+            updatedMatches.append(match)
+        }
+        allPreMatches = updatedMatches
     }
 }
 
@@ -123,12 +157,14 @@ extension SportsDashboardViewModel {
     }
     
     private func group(_ matches: [Match]) {
-        allLiveMatchesGroupedBySport = Dictionary(grouping: matches.filter { $0.isLive }, by: { $0.sportId} )
+        allLiveMatchesGroupedBySport = Dictionary(grouping: matches.filter { $0.isLive }, by: { $0.sportId } )
+        allPreMatchesGroupedBySport = Dictionary(grouping: matches.filter { !$0.isLive }, by: { $0.sportId } )
     }
     
     @MainActor
     private func displayMatches() {
         setAllLiveMatches()
+        setAllPreMatches()
     }
     
     private func setAllLiveMatches() {
@@ -150,5 +186,35 @@ extension SportsDashboardViewModel {
             liveMatches.append(liveMatch)
         }
         allLiveMatches = liveMatches
+    }
+    
+    private func setAllPreMatches() {
+        guard
+            let selectedSportId,
+            let matches = allPreMatchesGroupedBySport?[selectedSportId],
+            !matches.isEmpty
+        else {
+            allPreMatches = []
+            return
+        }
+        
+        let filderedMatches = filter(matches: matches, by: selectedTimePeriod)
+        
+        var preMatches: [PreMatchViewData] = []
+        for match in filderedMatches {
+            let league = allCompetitionsGroupedById?[match.competitionId].map { PreMatchViewData.League(name: $0.name, imageURL: $0.image) }
+            let scheduledAt = dateFormatter.string(from: match.scheduledAt)
+            
+            guard let preMatch = PreMatchViewData(match, league: league, scheduledAt: scheduledAt, period: selectedTimePeriod) else {
+                continue
+            }
+            preMatches.append(preMatch)
+        }
+        allPreMatches = preMatches
+    }
+    
+    private func filter(matches: [Match], by period: PreMatchViewData.TimePeriod) -> [Match] {
+        // TODO: Implement filtering logic
+        return Array(matches.prefix(Int.random(in: 0...5)))
     }
 }

@@ -41,6 +41,7 @@ struct LiveMatchesView: View {
             Text(title)
                 .foregroundStyle(Color.white)
                 .font(.headline)
+            Spacer()
         }
         .padding(.bottom, 10)
     }

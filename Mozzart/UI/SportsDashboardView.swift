@@ -18,6 +18,7 @@ struct SportsDashboardView: View {
         ScrollView {
             makeSportsView()
             makeLiveMatchesView()
+            makePreMatchesView()
         }
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
@@ -42,5 +43,15 @@ struct SportsDashboardView: View {
         )
         .padding(.horizontal, 16)
         .padding(.top, 40)
+    }
+    
+    private func makePreMatchesView() -> some View {
+        PreMatchesView(
+            title: viewModel.preMatchesTitle,
+            matches: $viewModel.allPreMatches,
+            selectedPeriod: $viewModel.selectedTimePeriod
+        )
+        .padding([.top, .leading], 16)
+        .padding(.top, 20)
     }
 }
