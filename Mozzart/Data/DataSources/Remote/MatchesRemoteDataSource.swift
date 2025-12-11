@@ -14,7 +14,7 @@ protocol MatchesRemoteDataSourcing {
 typealias MatchesRemoteDataSource = RemoteDataSource<[Match]>
 
 extension MatchesRemoteDataSource: MatchesRemoteDataSourcing {
-    convenience init(url: URL, executor: HTTPExecutor) {
+    convenience init(url: URL, executor: HTTPExecuting) {
         self.init(url: url, executor: executor, mapper: MatchesMapper.map)
     }
 }

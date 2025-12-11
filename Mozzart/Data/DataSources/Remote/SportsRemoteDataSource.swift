@@ -14,7 +14,7 @@ protocol SportsRemoteDataSourcing {
 typealias SportsRemoteDataSource = RemoteDataSource<[Sport]>
 
 extension SportsRemoteDataSource: SportsRemoteDataSourcing {
-    convenience init(url: URL, executor: HTTPExecutor) {
+    convenience init(url: URL, executor: HTTPExecuting) {
         self.init(url: url, executor: executor, mapper: SportsMapper.map)
     }
 }

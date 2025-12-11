@@ -14,7 +14,7 @@ protocol CompetitionsRemoteDataSourcing {
 typealias CompetitionsRemoteDataSource = RemoteDataSource<[Competition]>
 
 extension CompetitionsRemoteDataSource: CompetitionsRemoteDataSourcing {
-    convenience init(url: URL, executor: HTTPExecutor) {
+    convenience init(url: URL, executor: HTTPExecuting) {
         self.init(url: url, executor: executor, mapper: CompetitionsMapper.map)
     }
 }
