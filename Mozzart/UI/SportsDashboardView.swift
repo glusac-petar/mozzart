@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct SportsDashboardView: View {
-    @State var sports: [SportViewData]?
-    @State var selectedSportId: Int?
+    @ObservedObject private var viewModel: SportsDashboardViewModel
     
-    @State var matches: [LiveMatchViewData]?
+    init(viewModel: SportsDashboardViewModel) {
+        _viewModel = .init(wrappedValue: viewModel)
+    }
     
     var body: some View {
         ScrollView {
@@ -25,22 +26,18 @@ struct SportsDashboardView: View {
     
     private func makeSportsView() -> some View {
         SportsView(
-            sports: $sports,
-            selectedSportId: $selectedSportId
+            sports: .constant(nil),
+            selectedSportId: .constant(nil)
         )
         .padding([.top, .leading], 16)
     }
     
     private func makeLiveMatchesView() -> some View {
         LiveMatchesView(
-            title: "LIVE MATCHES",
-            matches: $matches
+            title: viewModel.liveMatchesTitle,
+            matches: .constant(nil)
         )
         .padding(.horizontal, 16)
         .padding(.top, 40)
     }
-}
-
-#Preview {
-    SportsDashboardView()
 }

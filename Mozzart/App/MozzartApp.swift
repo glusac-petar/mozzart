@@ -9,9 +9,19 @@ import SwiftUI
 
 @main
 struct MozzartApp: App {
+    private let container = Container()
+    
     var body: some Scene {
         WindowGroup {
-            SportsDashboardView()
+            makeRootView()
         }
+    }
+    
+    private func makeRootView() -> some View {
+        UIComposer.dashboardComposedWith(
+            sportsRepository: container.sportsRepository,
+            competitionsRepository: container.competitionsRepository,
+            matchesRepository: container.matchesRepository
+        )
     }
 }
