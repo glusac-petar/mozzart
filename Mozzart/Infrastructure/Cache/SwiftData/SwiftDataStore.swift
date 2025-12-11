@@ -16,7 +16,11 @@ final class SwiftDataStore {
     ]
     
     private let container: ModelContainer
-    let context: ModelContext
+    var context: ModelContext {
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        return context
+    }
     
     enum Error: Swift.Error {
         case storeInitializationFailed(Swift.Error)
@@ -27,8 +31,6 @@ final class SwiftDataStore {
             let schema = Schema(SwiftDataStore.persistentModels)
             let configuration = ModelConfiguration(url: storeURL)
             container = try ModelContainer(for: schema, configurations: configuration)
-            context = ModelContext(container)
-            context.autosaveEnabled = false
         }
         catch {
             throw Error.storeInitializationFailed(error)
