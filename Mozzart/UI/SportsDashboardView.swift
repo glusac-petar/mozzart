@@ -11,9 +11,12 @@ struct SportsDashboardView: View {
     @State var sports: [SportViewData]?
     @State var selectedSportId: Int?
     
+    @State var matches: [LiveMatchViewData]?
+    
     var body: some View {
         ScrollView {
             makeSportsView()
+            makeLiveMatchesView()
         }
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
@@ -26,6 +29,15 @@ struct SportsDashboardView: View {
             selectedSportId: $selectedSportId
         )
         .padding([.top, .leading], 16)
+    }
+    
+    private func makeLiveMatchesView() -> some View {
+        LiveMatchesView(
+            title: "LIVE MATCHES",
+            matches: $matches
+        )
+        .padding(.horizontal, 16)
+        .padding(.top, 40)
     }
 }
 
