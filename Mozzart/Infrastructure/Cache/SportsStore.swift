@@ -15,6 +15,6 @@ struct LocalSport {
 
 protocol SportsStore {
     func insert(_ sports: [LocalSport]) async throws
-    func fetch() throws -> [LocalSport]
-    func deleteCachedSports() throws
+    func fetch() async throws -> [LocalSport]
+    func deleteCachedSports() async throws
 }

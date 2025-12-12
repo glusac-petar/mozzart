@@ -10,24 +10,24 @@ import SwiftData
 
 extension SwiftDataStore: CompetitionsStore {
     func insert(_ competitions: [LocalCompetition]) async throws {
-        try context.transaction {
+        try modelContext.transaction {
             competitions.forEach {
-                context.insert($0.toManaged())
+                modelContext.insert($0.toManaged())
             }
-            try context.save()
+            try modelContext.save()
         }
     }
     
-    func fetch() throws -> [LocalCompetition] {
+    func fetch() async throws -> [LocalCompetition] {
         let sortDescriptor = SortDescriptor(\ManagedCompetition.id)
         let fetchDescriptor = FetchDescriptor(sortBy: [sortDescriptor])
-        let competitions = try context.fetch(fetchDescriptor)
+        let competitions = try modelContext.fetch(fetchDescriptor)
         return competitions.toLocal()
     }
     
-    func deleteCachedCompetitions() throws {
-        try context.delete(model: ManagedCompetition.self)
-        try context.save()
+    func deleteCachedCompetitions() async throws {
+        try modelContext.delete(model: ManagedCompetition.self)
+        try modelContext.save()
     }
 }
 

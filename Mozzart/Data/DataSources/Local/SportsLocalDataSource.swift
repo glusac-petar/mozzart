@@ -13,7 +13,7 @@ protocol SportsLocalDataSourcing {
     func deleteCachedSports() async throws
 }
 
-actor SportsLocalDataSource {
+final class SportsLocalDataSource {
     private let store: SportsStore
     
     init(store: SportsStore) {
@@ -27,11 +27,11 @@ extension SportsLocalDataSource: SportsLocalDataSourcing {
     }
     
     func fetch() async throws -> [Sport] {
-        try store.fetch().toModel()
+        try await store.fetch().toModel()
     }
     
     func deleteCachedSports() async throws {
-        try store.deleteCachedSports()
+        try await store.deleteCachedSports()
     }
 }
 

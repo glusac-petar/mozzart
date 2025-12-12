@@ -13,7 +13,7 @@ protocol MatchesLocalDataSourcing {
     func deleteCachedMatches() async throws
 }
 
-actor MatchesLocalDataSource {
+final class MatchesLocalDataSource {
     private let store: MatchesStore
     
     init(store: MatchesStore) {
@@ -28,11 +28,11 @@ extension MatchesLocalDataSource: MatchesLocalDataSourcing {
     }
     
     func fetch() async throws -> [Match] {
-        try store.fetch().map { $0.toModel() }
+        try await store.fetch().map { $0.toModel() }
     }
     
     func deleteCachedMatches() async throws {
-        try store.deleteCachedMatches()
+        try await store.deleteCachedMatches()
     }
 }
 

@@ -8,19 +8,13 @@
 import Foundation
 import SwiftData
 
-final class SwiftDataStore {
+@ModelActor
+actor SwiftDataStore {
     private static let persistentModels: [any PersistentModel.Type] = [
         ManagedSport.self,
         ManagedCompetition.self,
         ManagedMatch.self
     ]
-    
-    private let container: ModelContainer
-    var context: ModelContext {
-        let context = ModelContext(container)
-        context.autosaveEnabled = false
-        return context
-    }
     
     enum Error: Swift.Error {
         case storeInitializationFailed(Swift.Error)
@@ -30,7 +24,8 @@ final class SwiftDataStore {
         do {
             let schema = Schema(SwiftDataStore.persistentModels)
             let configuration = ModelConfiguration(url: storeURL)
-            container = try ModelContainer(for: schema, configurations: configuration)
+            let modelContainer = try ModelContainer(for: schema, configurations: configuration)
+            self.init(modelContainer: modelContainer)
         }
         catch {
             throw Error.storeInitializationFailed(error)

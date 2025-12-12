@@ -10,11 +10,11 @@ import SwiftData
 
 extension SwiftDataStore: MatchesStore {
     func insert(_ matches: [LocalMatch]) async throws {
-        try context.transaction {
+        try modelContext.transaction {
             matches.forEach {
-                context.insert($0.toManaged())
+                modelContext.insert($0.toManaged())
             }
-            try context.save()
+            try modelContext.save()
         }
     }
     
@@ -22,13 +22,13 @@ extension SwiftDataStore: MatchesStore {
         let primarySortDescriptor = SortDescriptor(\ManagedMatch.id)
         let secondarySortDescriptor = SortDescriptor(\ManagedMatch.scheduledAt)
         let fetchDescriptor = FetchDescriptor(sortBy: [primarySortDescriptor, secondarySortDescriptor])
-        let matches = try context.fetch(fetchDescriptor)
+        let matches = try modelContext.fetch(fetchDescriptor)
         return matches.toLocal()
     }
     
     func deleteCachedMatches() throws {
-        try context.delete(model: ManagedMatch.self)
-        try context.save()
+        try modelContext.delete(model: ManagedMatch.self)
+        try modelContext.save()
     }
 }
 

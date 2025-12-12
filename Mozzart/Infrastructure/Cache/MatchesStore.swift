@@ -24,6 +24,6 @@ struct LocalMatch {
 
 protocol MatchesStore {
     func insert(_ matches: [LocalMatch]) async throws
-    func fetch() throws -> [LocalMatch]
-    func deleteCachedMatches() throws
+    func fetch() async throws -> [LocalMatch]
+    func deleteCachedMatches() async throws
 }

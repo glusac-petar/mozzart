@@ -16,6 +16,6 @@ struct LocalCompetition {
 
 protocol CompetitionsStore {
     func insert(_ competitions: [LocalCompetition]) async throws
-    func fetch() throws -> [LocalCompetition]
-    func deleteCachedCompetitions() throws
+    func fetch() async throws -> [LocalCompetition]
+    func deleteCachedCompetitions() async throws
 }
