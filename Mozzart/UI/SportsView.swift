@@ -9,7 +9,7 @@ import SwiftUI
 
 struct SportsView: View {
     @Binding var sports: [SportViewData]?
-    @Binding var selectedSportId: Int?
+    @Binding var selectedSportId: Int
     
     var body: some View {
         if let sports {
@@ -80,7 +80,7 @@ struct SportsView: View {
 #Preview {
     SportsView(
         sports: .constant(nil),
-        selectedSportId: .constant(nil)
+        selectedSportId: .constant(1)
     )
     .padding(16)
     .background(Color.primaryBackground)

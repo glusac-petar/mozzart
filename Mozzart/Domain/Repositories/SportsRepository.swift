@@ -7,16 +7,7 @@
 
 import Foundation
 
-struct SportsResult {
-    let source: Source
-    let sports: [Sport]?
-    
-    enum Source {
-        case local
-        case remote
-    }
-}
-
 protocol SportsRepository {
-    func fetchSports() -> AsyncStream<SportsResult>
+    func fetchLocal() async throws -> [Sport]
+    func fetchRemote() async throws -> [Sport]
 }

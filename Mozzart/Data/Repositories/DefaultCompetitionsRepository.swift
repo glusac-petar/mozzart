@@ -18,35 +18,14 @@ final class DefaultCompetitionsRepository {
 }
 
 extension DefaultCompetitionsRepository: CompetitionsRepository {
-    func fetchCompetitions() -> AsyncStream<CompetitionsResult> {
-        AsyncStream { continuation in
-            fetchCachedCompetitions(continuation)
-            fetchRemoteCompetitions(continuation)
-        }
+    func fetchLocal() async throws -> [Competition] {
+        try await local.fetch()
     }
     
-    private func fetchCachedCompetitions(_  continuation: AsyncStream<CompetitionsResult>.Continuation) {
-        Task {
-            let competitions = try await local.fetch()
-            let result = CompetitionsResult(source: .local, competitions: competitions)
-            continuation.yield(result)
-        }
-    }
-    
-    private func fetchRemoteCompetitions(_  continuation: AsyncStream<CompetitionsResult>.Continuation) {
-        Task {
-            do {
-                let competitions = try await remote.fetch()
-                let result = CompetitionsResult(source: .remote, competitions: competitions)
-                continuation.yield(result)
-                await cache(competitions)
-            }
-            catch {
-                let result = CompetitionsResult(source: .remote, competitions: nil)
-                continuation.yield(result)
-            }
-            continuation.finish()
-        }
+    func fetchRemote() async throws -> [Competition] {
+        let competitions = try await remote.fetch()
+        await cache(competitions)
+        return competitions
     }
     
     private func cache(_ sports: [Competition]) async {

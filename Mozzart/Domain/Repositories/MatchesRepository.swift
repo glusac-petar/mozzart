@@ -7,16 +7,7 @@
 
 import Foundation
 
-struct MatchesResult {
-    let source: Source
-    let matches: [Match]?
-    
-    enum Source {
-        case local
-        case remote
-    }
-}
-
 protocol MatchesRepository {
-    func fetchMatches() -> AsyncStream<MatchesResult>
+    func fetchLocal() async throws -> [Match]
+    func fetchRemote() async throws -> [Match]
 }

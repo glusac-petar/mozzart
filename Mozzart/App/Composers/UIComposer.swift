@@ -14,14 +14,10 @@ enum UIComposer {
         matchesRepository: MatchesRepository
     ) -> some View {
         let viewModel = SportsDashboardViewModel(
-            fetchSportsUseCase: FetchSportsUseCase(
-                repository: sportsRepository
-            ),
-            fetchCompetitionsUseCase: FetchCompetitionsUseCase(
-                repository: competitionsRepository
-            ),
-            fetchMatchesUseCase: FetchMatchesUseCase(
-                repository: matchesRepository
+            fetchDashboardEventsUseCase: FetchDashboardEventsUseCase(
+                sportsRepository: sportsRepository,
+                competitionsRepository: competitionsRepository,
+                matchesRepository: matchesRepository
             )
         )
         return SportsDashboardView(viewModel: viewModel)

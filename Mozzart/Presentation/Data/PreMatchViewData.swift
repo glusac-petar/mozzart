@@ -48,7 +48,7 @@ struct PreMatchViewData: Identifiable {
         }
     }
     
-    init?(_ match: Match, league: League? = nil, scheduledAt: String, period: TimePeriod) {
+    init(_ match: Match, league: League? = nil, scheduledAt: String, period: TimePeriod) {
         self.id = match.id
         self.competitionId = match.competitionId
         self.league = league

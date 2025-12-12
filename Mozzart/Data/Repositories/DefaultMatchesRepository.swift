@@ -18,41 +18,20 @@ final class DefaultMatchesRepository {
 }
 
 extension DefaultMatchesRepository: MatchesRepository {
-    func fetchMatches() -> AsyncStream<MatchesResult> {
-        AsyncStream { continuation in
-            fetchCachedMatches(continuation)
-            fetchRemoteMatches(continuation)
-        }
+    func fetchLocal() async throws -> [Match] {
+        try await local.fetch()
     }
     
-    private func fetchCachedMatches(_  continuation: AsyncStream<MatchesResult>.Continuation) {
-        Task {
-            let matches = try await local.fetch()
-            let result = MatchesResult(source: .local, matches: matches)
-            continuation.yield(result)
-        }
+    func fetchRemote() async throws -> [Match] {
+        let matches = try await remote.fetch()
+        await cache(matches)
+        return matches
     }
     
-    private func fetchRemoteMatches(_  continuation: AsyncStream<MatchesResult>.Continuation) {
-        Task {
-            do {
-                let matches = try await remote.fetch()
-                let result = MatchesResult(source: .remote, matches: matches)
-                continuation.yield(result)
-                await cache(matches)
-            }
-            catch {
-                let result = MatchesResult(source: .remote, matches: nil)
-                continuation.yield(result)
-            }
-            continuation.finish()
-        }
-    }
-    
-    private func cache(_ sports: [Match]) async {
+    private func cache(_ matches: [Match]) async {
         do {
             try await local.deleteCachedMatches()
-            try await local.insert(sports)
+            try await local.insert(matches)
         }
         catch {
             return
