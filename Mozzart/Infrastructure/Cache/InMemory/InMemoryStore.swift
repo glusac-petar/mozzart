@@ -11,6 +11,7 @@ final class InMemoryStore {
     private var sportsCache: [LocalSport]?
     private var competitionsCache: [LocalCompetition]?
     private var matchesCache: [LocalMatch]?
+    private var imagesCache: [URL:Data] = [:]
 }
 
 extension InMemoryStore: SportsStore {
@@ -41,7 +42,6 @@ extension InMemoryStore: CompetitionsStore {
     }
 }
 
-
 extension InMemoryStore: MatchesStore {
     func insert(_ matches: [LocalMatch]) async throws {
         matchesCache = matches
@@ -53,5 +53,19 @@ extension InMemoryStore: MatchesStore {
     
     func deleteCachedMatches() throws {
         matchesCache = nil
+    }
+}
+
+extension InMemoryStore: ImageStore {
+    func insert(_ imageData: Data, url: URL) async throws {
+        imagesCache[url] = imageData
+    }
+    
+    func fetch(url: URL) async throws -> Data? {
+        imagesCache[url]
+    }
+    
+    func delete(url: URL) async throws {
+        imagesCache[url] = nil
     }
 }

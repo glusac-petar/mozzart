@@ -13,7 +13,8 @@ actor SwiftDataStore {
     private static let persistentModels: [any PersistentModel.Type] = [
         ManagedSport.self,
         ManagedCompetition.self,
-        ManagedMatch.self
+        ManagedMatch.self,
+        ManagedImage.self
     ]
     
     enum Error: Swift.Error {

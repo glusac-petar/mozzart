@@ -36,19 +36,9 @@ struct SportsView: View {
     
     private func makeSportView(for sport: SportViewData, isSelected: Bool) -> some View {
         HStack(spacing: 8) {
-            if let data = sport.imageData, let uiImage = UIImage(data: data) {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 20)
-            }
-            else {
-                Image(systemName: isSelected ? "photo.fill" : "photo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 20)
-                    .foregroundStyle(isSelected ? Color.black : Color.white)
-            }
+            SVGView(url: sport.imageURL)
+                .frame(width: 20)
+                .foregroundStyle(isSelected ? Color.black : Color.secondary)
             if isSelected {
                 Text(sport.name)
                     .foregroundStyle(Color.black)

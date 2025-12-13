@@ -100,18 +100,8 @@ struct PreMatchesView: View {
     
     private func makeTeamView(for team: PreMatchViewData.Team) -> some View {
         VStack(spacing: 15) {
-            if let data = team.imageData, let uiImage = UIImage(data: data) {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 40)
-            }
-            else {
-                Image(systemName: "photo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 40)
-            }
+            SVGView(url: team.imageURL)
+                .frame(width: 40)
             Text(team.name)
                 .font(.callout)
                 .fontWeight(.bold)
@@ -123,17 +113,9 @@ struct PreMatchesView: View {
     
     private func makeMatchStatusView(for match: PreMatchViewData) -> some View {
         VStack(spacing: 5) {
-            if let data = match.league?.imageData, let uiImage = UIImage(data: data) {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .scaledToFit()
+            if let imageURL = match.league?.imageURL {
+                SVGView(url: imageURL)
                     .frame(width: 30)
-            }
-            else {
-                Image(systemName: "photo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 30)
                     .foregroundStyle(Color.secondary)
             }
             Text(match.league?.name ?? "Unknwon")

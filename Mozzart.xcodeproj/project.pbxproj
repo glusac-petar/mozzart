@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		486680EB2EEDF1DF005C6EE4 /* SwiftDraw in Frameworks */ = {isa = PBXBuildFile; productRef = 486680EA2EEDF1DF005C6EE4 /* SwiftDraw */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		48E26AC32EE9385D003EED71 /* Mozzart.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mozzart.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +27,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				486680EB2EEDF1DF005C6EE4 /* SwiftDraw in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +70,7 @@
 			);
 			name = Mozzart;
 			packageProductDependencies = (
+				486680EA2EEDF1DF005C6EE4 /* SwiftDraw */,
 			);
 			productName = Mozzart;
 			productReference = 48E26AC32EE9385D003EED71 /* Mozzart.app */;
@@ -94,6 +100,9 @@
 			);
 			mainGroup = 48E26ABA2EE9385D003EED71;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				486680E92EEDF1DF005C6EE4 /* XCRemoteSwiftPackageReference "SwiftDraw" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 48E26AC42EE9385D003EED71 /* Products */;
 			projectDirPath = "";
@@ -332,6 +341,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		486680E92EEDF1DF005C6EE4 /* XCRemoteSwiftPackageReference "SwiftDraw" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swhitty/SwiftDraw.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.25.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		486680EA2EEDF1DF005C6EE4 /* SwiftDraw */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 486680E92EEDF1DF005C6EE4 /* XCRemoteSwiftPackageReference "SwiftDraw" */;
+			productName = SwiftDraw;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 48E26ABB2EE9385D003EED71 /* Project object */;
 }

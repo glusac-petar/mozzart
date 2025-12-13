@@ -65,23 +65,16 @@ struct LiveMatchesView: View {
     
     private func makeMatchStatusView(for league: LiveMatchViewData.League?, currentTime: String?) -> some View {
         HStack {
-            if let data = league?.imageData, let uiImage = UIImage(data: data) {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 16)
-            }
-            else {
-                Image(systemName: "photo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 16)
+            if let imageURL = league?.imageURL {
+                SVGView(url: imageURL)
+                    .frame(width: 16)
                     .foregroundStyle(Color.secondary)
             }
             if let name = league?.name {
                 Text(name)
                     .foregroundColor(Color.secondary)
                     .font(.caption)
+                    .padding(.trailing)
             }
             if let currentTime {
                 HStack {
@@ -93,7 +86,6 @@ struct LiveMatchesView: View {
                         .font(.caption)
                 }
                 .foregroundStyle(Color.tertiary)
-                .padding(.leading)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -101,18 +93,8 @@ struct LiveMatchesView: View {
     
     private func makeTeamView(for team: LiveMatchViewData.Team, score: String) -> some View {
         HStack {
-            if let data = team.imageData, let uiImage = UIImage(data: data) {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 25)
-            }
-            else {
-                Image(systemName: "photo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 16)
-            }
+            SVGView(url: team.imageURL)
+                .frame(width: 25)
             Text(team.name)
                 .font(.headline)
                 .fontWeight(.bold)

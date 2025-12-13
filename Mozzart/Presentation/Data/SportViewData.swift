@@ -11,7 +11,6 @@ struct SportViewData: Identifiable {
     let id: Int
     let name: String
     let imageURL: URL
-    var imageData: Data?
     
     init(model: Sport) {
         self.id = model.id

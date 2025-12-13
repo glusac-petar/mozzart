@@ -19,13 +19,11 @@ struct PreMatchViewData: Identifiable {
     struct League {
         let name: String
         let imageURL: URL
-        var imageData: Data?
     }
     
     struct Team {
         let name: String
         let imageURL: URL
-        var imageData: Data?
     }
     
     enum TimePeriod: CaseIterable {
