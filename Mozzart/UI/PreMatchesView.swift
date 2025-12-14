@@ -8,12 +8,11 @@
 import SwiftUI
 
 struct PreMatchesView: View {
-    typealias Period = PreMatchViewData.TimePeriod
-    let periods = Period.allCases
+    let periods = TimePeriod.allCases
     let title: String
     
     @Binding var matches: [PreMatchViewData]?
-    @Binding var selectedPeriod: Period
+    @Binding var selectedPeriod: TimePeriod
     
     var body: some View {
         if let matches {
@@ -58,7 +57,7 @@ struct PreMatchesView: View {
         .scrollIndicators(.hidden)
     }
     
-    private func makePeriodView(period: Period, isSelected: Bool) -> some View {
+    private func makePeriodView(period: TimePeriod, isSelected: Bool) -> some View {
         Text(period.name)
             .foregroundStyle(isSelected ? Color.black : Color.secondary)
             .font(.body)

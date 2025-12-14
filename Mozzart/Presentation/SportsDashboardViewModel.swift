@@ -9,6 +9,8 @@ import Foundation
 
 final class SportsDashboardViewModel: ObservableObject {
     private let fetchDashboardEventsUseCase: FetchDashboardEventsUseCaseProtocol
+    private let calendar: Calendar
+    private let currentDate: () -> Date
     
     private lazy var dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
@@ -26,7 +28,7 @@ final class SportsDashboardViewModel: ObservableObject {
     @Published var selectedSportId: Int = 1 {
         didSet { updateVisibleMatches() }
     }
-    @Published var selectedPeriod: PreMatchViewData.TimePeriod = .today {
+    @Published var selectedPeriod: TimePeriod = .today {
         didSet { updateVisisblePrematches() }
     }
     
@@ -34,8 +36,14 @@ final class SportsDashboardViewModel: ObservableObject {
     private var liveMatchesGroupedBySportId: [Int:[Match]]?
     private var preMatchesGroupedBySportId: [Int:[Match]]?
     
-    init(fetchDashboardEventsUseCase: FetchDashboardEventsUseCaseProtocol) {
+    init(
+        fetchDashboardEventsUseCase: FetchDashboardEventsUseCaseProtocol,
+        calendar: Calendar = .current,
+        currentDate: @escaping () -> Date = Date.init
+    ) {
         self.fetchDashboardEventsUseCase = fetchDashboardEventsUseCase
+        self.calendar = calendar
+        self.currentDate = currentDate
     }
 }
 
@@ -84,10 +92,14 @@ extension SportsDashboardViewModel {
     }
     
     private func updateVisisblePrematches() {
-        preMatches = preMatchesGroupedBySportId?[selectedSportId]?.map { match in
-            let league = competitionsGroupedById?[match.sportId].map { PreMatchViewData.League(name: $0.name, imageURL: $0.image) }
-            let scheduledAt = dateFormatter.string(from: match.scheduledAt)
-            return PreMatchViewData(match, league: league, scheduledAt: scheduledAt, period: selectedPeriod)
-        } ?? []
+        preMatches = preMatchesGroupedBySportId?[selectedSportId]?
+            .filter {
+                $0.scheduledAt.isDateInPeriod(selectedPeriod, currentDate: currentDate(), calendar: calendar)
+            }
+            .map {
+                let league = competitionsGroupedById?[$0.sportId].map { PreMatchViewData.League(name: $0.name, imageURL: $0.image) }
+                let scheduledAt = dateFormatter.string(from: $0.scheduledAt)
+                return PreMatchViewData($0, league: league, scheduledAt: scheduledAt, period: selectedPeriod)
+            } ?? []
     }
 }

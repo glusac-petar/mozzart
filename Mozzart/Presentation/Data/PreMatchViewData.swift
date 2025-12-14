@@ -26,26 +26,6 @@ struct PreMatchViewData: Identifiable {
         let imageURL: URL
     }
     
-    enum TimePeriod: CaseIterable {
-        case today
-        case tomorrow
-        case thisWeek
-        case nextWeek
-        
-        var name: String {
-            switch self {
-            case .today:
-                return "Today"
-            case .tomorrow:
-                return "Tomorrow"
-            case .thisWeek:
-                return "This week"
-            case .nextWeek:
-                return "Next week"
-            }
-        }
-    }
-    
     init(_ match: Match, league: League? = nil, scheduledAt: String, period: TimePeriod) {
         self.id = match.id
         self.competitionId = match.competitionId
