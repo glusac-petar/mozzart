@@ -30,6 +30,7 @@ struct LiveMatchesView: View {
                 }
             }
             .frame(maxWidth: .infinity)
+            .animation(.default, value: matches)
         }
     }
     

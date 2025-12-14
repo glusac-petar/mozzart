@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct PreMatchViewData: Identifiable {
+struct PreMatchViewData: Identifiable, Equatable {
     let id: Int
     let competitionId: Int
     var league: League?
@@ -34,5 +34,9 @@ struct PreMatchViewData: Identifiable {
         self.awayTeam = .init(name: match.awayTeam.name, imageURL: match.awayTeam.image)
         self.scheduledAt = scheduledAt
         self.period = period
+    }
+    
+    static func == (lhs: PreMatchViewData, rhs: PreMatchViewData) -> Bool {
+        return lhs.id == rhs.id
     }
 }

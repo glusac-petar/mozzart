@@ -24,6 +24,7 @@ final class SportsDashboardViewModel: ObservableObject {
     @Published var sports: [SportViewData]?
     @Published var liveMatches: [LiveMatchViewData]?
     @Published var preMatches: [PreMatchViewData]?
+    @Published var isPreMatchesComponentVisible: Bool = true
     
     @Published var selectedSportId: Int = 1 {
         didSet { updateVisibleMatches() }
@@ -34,7 +35,11 @@ final class SportsDashboardViewModel: ObservableObject {
     
     private var competitionsGroupedById: [Int:Competition]?
     private var liveMatchesGroupedBySportId: [Int:[Match]]?
-    private var preMatchesGroupedBySportId: [Int:[Match]]?
+    private var preMatchesGroupedBySportId: [Int:[Match]]? {
+        didSet {
+            isPreMatchesComponentVisible = preMatchesGroupedBySportId?.isEmpty == false
+        }
+    }
     
     init(
         fetchDashboardEventsUseCase: FetchDashboardEventsUseCaseProtocol,

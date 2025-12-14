@@ -47,7 +47,8 @@ struct SportsDashboardView: View {
         PreMatchesView(
             title: viewModel.preMatchesTitle,
             matches: $viewModel.preMatches,
-            selectedPeriod: $viewModel.selectedPeriod
+            selectedPeriod: $viewModel.selectedPeriod,
+            isVisible: $viewModel.isPreMatchesComponentVisible
         )
         .padding([.top, .leading], 16)
         .padding(.top, 20)

@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct LiveMatchViewData: Identifiable {
+struct LiveMatchViewData: Identifiable, Equatable {
     let id: Int
     let competitionId: Int
     var league: League?
@@ -41,5 +41,9 @@ struct LiveMatchViewData: Identifiable {
         self.homeTeam = .init(name: match.homeTeam.name, imageURL: match.homeTeam.image)
         self.awayTeam = .init(name: match.awayTeam.name, imageURL: match.awayTeam.image)
         self.liveData = .init(currentTime: liveMatchData.currentTime, homeScore: String(liveMatchData.homeScore), awayScore: String(liveMatchData.homeScore))
+    }
+    
+    static func == (lhs: LiveMatchViewData, rhs: LiveMatchViewData) -> Bool {
+        return lhs.id == rhs.id
     }
 }

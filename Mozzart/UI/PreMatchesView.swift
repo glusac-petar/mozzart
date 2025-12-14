@@ -13,13 +13,16 @@ struct PreMatchesView: View {
     
     @Binding var matches: [PreMatchViewData]?
     @Binding var selectedPeriod: TimePeriod
+    @Binding var isVisible: Bool
     
     var body: some View {
-        if let matches {
-            makePreMatchOffersView(using: matches)
-        }
-        else {
-            makeSkeletonView()
+        if isVisible {
+            if let matches {
+                makePreMatchOffersView(using: matches)
+            }
+            else {
+                makeSkeletonView()
+            }
         }
     }
     
@@ -31,6 +34,7 @@ struct PreMatchesView: View {
             makeMatchesView(using: matches)
         }
         .frame(maxWidth: .infinity)
+        .animation(.default, value: matches)
     }
     
     private func makeHeaderView() -> some View {
@@ -164,7 +168,8 @@ struct PreMatchesView: View {
     PreMatchesView(
         title: "PREMATCH OFFERS",
         matches: .constant(nil),
-        selectedPeriod: .constant(.today)
+        selectedPeriod: .constant(.today),
+        isVisible: .constant(true)
     )
     .padding()
     .frame(maxHeight: .infinity)
